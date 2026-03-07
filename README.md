@@ -1,287 +1,372 @@
+# IMDB Movie Recommendation System Using Storylines
 
-## 1. Project Overview
+## Project Overview
 
-The goal of this project is to design and deploy a **restaurant recommendation system** that suggests relevant restaurants to users based on preferences such as **city, cuisine, rating, and cost**. The system uses **machine learning–based similarity or clustering techniques** and is deployed as an **interactive Streamlit web application**.
+The **IMDB Movie Recommendation System Using Storylines** is a data-driven application that recommends movies based on storyline similarity. The system extracts movie data from IMDb for the year 2024 using Selenium and processes the storyline text using Natural Language Processing (NLP) techniques.
 
-The solution follows a **data-driven recommendation pipeline**, ensuring clean preprocessing, robust feature encoding, accurate recommendation logic, and a user-friendly interface.
+The processed data is converted into numerical representations using **TF-IDF or Count Vectorizer**, and **Cosine Similarity** is used to determine the similarity between movie storylines.
 
----
-
-## 2. Dataset Description
-
-**Input Dataset (CSV):**
-
-| Column Name  | Type        | Description          |
-| ------------ | ----------- | -------------------- |
-| id           | Numerical   | Unique restaurant ID |
-| name         | Categorical | Restaurant name      |
-| city         | Categorical | Location city        |
-| rating       | Numerical   | Average user rating  |
-| rating_count | Numerical   | Number of ratings    |
-| cost         | Numerical   | Average cost for two |
-| cuisine      | Categorical | Cuisine types        |
-| lic_no       | Categorical | License number       |
-| link         | Categorical | Restaurant URL       |
-| address      | Categorical | Physical address     |
-| menu         | Categorical | Menu details         |
-
-**Features used for recommendations:**
-
-* `city`
-* `cuisine`
-* `rating`
-* `cost`
-* `rating_count` (optional weight)
+An interactive **Streamlit web application** allows users to input a storyline and receive the **top 5 recommended movies** with similar plots.
 
 ---
 
-## 3. Data Understanding and Cleaning
+## Domain
 
-### 3.1 Duplicate Removal
-
-* Identify duplicate rows using full-row comparison or restaurant name + city.
-* Retain the most recent or most complete record.
-* Remove redundant entries to avoid biased recommendations.
-
-### 3.2 Missing Value Handling
-
-* **Categorical Columns:**
-
-  * Replace missing values with `"Unknown"` or drop if sparsity is high.
-* **Numerical Columns:**
-
-  * `rating`: impute with median or drop rows with no rating.
-  * `cost`: impute using city-level median cost.
-* Columns irrelevant to recommendations (e.g., `menu`, `link`) may be retained only for display.
-
-### 3.3 Output
-
-* Save the cleaned dataset as:
-
-```
-cleaned_data.csv
-```
+Entertainment / Data Analytics / Recommender Systems
 
 ---
 
-## 4. Data Preprocessing
+## Skills Gained
 
-### 4.1 Feature Selection
-
-* Retain only **relevant columns** for modeling:
-
-```
-city, cuisine, rating, rating_count, cost
-```
-
-### 4.2 One-Hot Encoding
-
-* Apply **One-Hot Encoding** to:
-
-  * `city`
-  * `cuisine`
-* Use `sklearn.preprocessing.OneHotEncoder` with:
-
-  * `handle_unknown='ignore'`
-  * `sparse=False`
-
-### 4.3 Feature Scaling (Recommended)
-
-* Apply **StandardScaler** or **MinMaxScaler** on numerical features:
-
-  * `rating`
-  * `cost`
-  * `rating_count`
-
-### 4.4 Index Consistency
-
-* Ensure:
-
-```
-cleaned_data.csv.index == encoded_data.csv.index
-```
-
-This guarantees accurate mapping from model output back to human-readable data.
-
-### 4.5 Output Artifacts
-
-* Encoded dataset:
-
-```
-encoded_data.csv
-```
-
-* Serialized encoder:
-
-```
-encoder.pkl
-```
+* Python Programming
+* Selenium Web Scraping
+* Natural Language Processing (NLP)
+* TF-IDF Vectorization
+* Cosine Similarity
+* Machine Learning Concepts
+* Data Cleaning and Preprocessing
+* Data Analysis with Pandas
+* Data Visualization
+* Streamlit Web Application Development
+* GitHub Project Management
 
 ---
 
-## 5. Recommendation Methodology
+## Problem Statement
 
-### 5.1 Approach Options
+The project aims to build a recommendation system that suggests movies based on storyline similarity.
 
-#### Option A: Cosine Similarity (Recommended)
+Movie data such as **movie names and storylines** will be scraped from IMDb for 2024 using Selenium. The storyline text will then be cleaned and processed using NLP techniques.
 
-* Treat each restaurant as a **feature vector**.
-* Compute **cosine similarity** between user input vector and restaurant vectors.
-* Advantages:
+The processed text will be converted into numerical vectors using **TF-IDF or Count Vectorizer**, and similarity between movies will be calculated using **Cosine Similarity**.
 
-  * No need to predefine clusters
-  * More flexible and personalized
-  * Better suited for recommendation systems
-
-#### Option B: K-Means Clustering
-
-* Cluster restaurants based on encoded features.
-* Identify nearest cluster for user input.
-* Recommend top-N restaurants within that cluster.
+A **Streamlit application** will allow users to input a storyline and receive the **top five most similar movies**.
 
 ---
 
-### 5.2 Recommendation Flow (Cosine Similarity)
+## Business Use Cases
 
-1. Convert user inputs into a feature vector using `encoder.pkl`
-2. Scale numerical inputs
-3. Compute cosine similarity against `encoded_data.csv`
-4. Rank restaurants by similarity score
-5. Select top-N recommendations
-6. Map indices back to `cleaned_data.csv`
+### Movie Recommendation
+
+Users can input a storyline and the system will recommend the most similar movies based on storyline similarity.
+
+### Entertainment Suggestions
+
+The system provides personalized movie recommendations based on users' story preferences.
 
 ---
 
-## 6. Streamlit Application Design
+# Project Workflow
 
-### 6.1 Application Architecture
+## 1. Data Scraping
+
+Movie data is extracted from the IMDb 2024 movie list using **Selenium**.
+
+### Data Source
+
+IMDb 2024 Movies Page
+
+### Extracted Fields
+
+* Movie Name
+* Storyline (Plot Summary)
+
+### Storage Format
+
+The scraped data is stored in a **CSV file** for further processing.
+
+### Dataset Structure
+
+| Column Name | Description               |
+| ----------- | ------------------------- |
+| Movie Name  | Title of the movie        |
+| Storyline   | Plot summary of the movie |
+
+---
+
+## 2. Data Preprocessing
+
+### Text Cleaning
+
+The storyline text undergoes preprocessing using NLP techniques:
+
+* Removing punctuation
+* Removing stopwords
+* Lowercasing text
+* Removing unnecessary characters
+
+### Tokenization
+
+The storyline text is tokenized to prepare it for vectorization.
+
+---
+
+## 3. Text Representation
+
+To analyze storyline similarity, the text is converted into numerical vectors using:
+
+* **TF-IDF Vectorizer**
+* **Count Vectorizer**
+
+These techniques convert textual information into machine-readable format.
+
+---
+
+## 4. Cosine Similarity Calculation
+
+Cosine Similarity measures the similarity between movie storylines by calculating the angle between two vectors.
+
+Higher similarity scores indicate more similar storylines.
+
+The similarity scores are used to **rank movies and generate recommendations**.
+
+---
+
+## 5. Recommendation System
+
+### Algorithm
+
+* TF-IDF / Count Vectorizer
+* Cosine Similarity
+
+### Process
+
+1. User inputs a movie storyline
+2. The system preprocesses the text
+3. The storyline is vectorized
+4. Cosine similarity is calculated with existing movie storylines
+5. The **top 5 most similar movies** are returned
+
+---
+
+# Streamlit Web Application
+
+## Features
+
+* Interactive user interface
+* User storyline input field
+* Displays top 5 recommended movies
+* Shows movie titles and storylines
+* Dynamic and easy-to-use interface
+
+### User Workflow
+
+1. User enters a storyline in the Streamlit app.
+2. The system processes the text.
+3. Similarity scores are calculated.
+4. The app displays the **top 5 recommended movies**.
+
+---
+
+# Dataset
+
+## Source
+
+Scraped IMDb movie data for **2024 movies**.
+
+## Dataset Format
+
+CSV File
+
+### Columns
+
+| Column     | Description        |
+| ---------- | ------------------ |
+| Movie Name | Movie title        |
+| Storyline  | Movie plot summary |
+
+---
+
+# Project Structure
 
 ```
-streamlit_app.py
+IMDB-Movie-Recommendation-System
 │
-├── Load cleaned_data.csv
-├── Load encoded_data.csv
-├── Load encoder.pkl
-├── Accept user inputs
-├── Transform inputs
-├── Run recommendation logic
-└── Display results
+├── data
+│   └── imdb_movies_2024.csv
+│
+├── scraping
+│   └── imdb_scraper.py
+│
+├── recommendation
+│   └── movie_recommender.py
+│
+├── app
+│   └── streamlit_app.py
+│
+├── notebooks
+│   └── data_analysis.ipynb
+│
+├── README.md
+└── requirements.txt
 ```
 
 ---
 
-### 6.2 User Input Components
+# Technologies Used
 
-* City (Dropdown)
-* Cuisine (Multi-select)
-* Minimum Rating (Slider)
-* Cost Range (Slider)
-* Number of Recommendations (Slider)
+## Programming Language
 
----
+Python
 
-### 6.3 Recommendation Engine
+## Libraries and Tools
 
-* Dynamically generates recommendations based on user input
-* Filters low-quality results (e.g., rating < threshold)
-* Handles unseen cities/cuisines gracefully
+### Web Scraping
 
----
+* Selenium
 
-### 6.4 Output Display
+### Natural Language Processing
 
-For each recommended restaurant:
+* NLTK
+* SpaCy
+* Scikit-learn
 
-* Name
-* City
-* Cuisine
-* Rating
-* Cost
-* Address
+### Machine Learning
 
-Displayed using:
+* TF-IDF Vectorizer
+* Count Vectorizer
+* Cosine Similarity
 
-* Tables
-* Expandable cards
-* Ranking order
+### Data Processing
 
----
+* Pandas
+* NumPy
 
-## 7. Results and Deliverables
+### Visualization
 
-### 7.1 Data Artifacts
+* Matplotlib
+* Seaborn
+* Streamlit
 
-* `cleaned_data.csv` – Clean, readable dataset
-* `encoded_data.csv` – Model-ready numerical dataset
-* `encoder.pkl` – Serialized encoder for deployment
+### Development Environment
 
-### 7.2 Functional System
-
-* Fully working recommendation engine
-* Real-time predictions via Streamlit
-
-### 7.3 User Interface
-
-* Intuitive and responsive design
-* Clear recommendation output
-* Error-free interaction
+* VS Code
+* Python Virtual Environment
 
 ---
 
-## 8. Evaluation Metrics
+# Installation and Setup
 
-### 8.1 Recommendation Quality
+## Step 1: Clone the Repository
 
-* Relevance to user preferences
-* Diversity of recommendations
-* Manual inspection and user testing
+```bash
+git clone https://github.com/yourusername/imdb-movie-recommendation-system.git
+cd imdb-movie-recommendation-system
+```
 
-### 8.2 Application Usability
+## Step 2: Install Dependencies
 
-* Ease of navigation
-* Input clarity
-* Response time
+```bash
+pip install -r requirements.txt
+```
 
-### 8.3 Data Alignment
+## Step 3: Run the Scraper
 
-* Index consistency between datasets
-* Correct mapping of results
+```bash
+python imdb_scraper.py
+```
 
----
+This will generate the dataset CSV file.
 
-## 9. Timeline (7-Day Plan)
+## Step 4: Run the Streamlit Application
 
-| Day   | Task                               |
-| ----- | ---------------------------------- |
-| Day 1 | Data understanding and exploration |
-| Day 2 | Data cleaning and preprocessing    |
-| Day 3 | Feature encoding and scaling       |
-| Day 4 | Recommendation engine development  |
-| Day 5 | Streamlit UI design                |
-| Day 6 | Integration and testing            |
-| Day 7 | Documentation and final review     |
+```bash
+streamlit run streamlit_app.py
+```
 
 ---
 
-## 10. Business Impact
+# Example Use Case
 
-* **Personalized Discovery:** Enhances customer satisfaction
-* **Data-Driven Insights:** Identifies popular cuisines and pricing trends
-* **Operational Optimization:** Helps restaurants adjust offerings
-* **Scalable Design:** Easily extendable to collaborative filtering or deep learning
+### User Input
+
+```
+A young wizard begins his journey at a magical school where he makes friends and enemies while facing dark forces.
+```
+
+### System Output
+
+Top 5 Recommended Movies:
+
+1. **The Wizard’s Journey**
+   Storyline: A boy discovers magical abilities and confronts a powerful sorcerer.
+
+2. **The Magic Academy**
+   Storyline: A young student navigates life in a magical school filled with danger.
+
+3. **The Dark Sorcerer**
+   Storyline: A hero faces an ancient sorcerer threatening the magical world.
+
+4. **Mystic Realm**
+   Storyline: A magical kingdom is protected by a young wizard learning his powers.
+
+5. **Spellbound Adventure**
+   Storyline: A young mage must stop a dark magical uprising.
 
 ---
 
-## 11. Future Enhancements
+# Project Deliverables
 
-* User-based collaborative filtering
-* NLP-based cuisine extraction
-* Geolocation-based recommendations
-* Hybrid recommender system
-* Deployment on cloud platforms
+* Scraped **IMDb movie dataset (CSV)**
+* **Selenium Scraper Script**
+* **NLP and Recommendation Engine**
+* **Streamlit Web Application**
+* **GitHub Repository**
+* **Project Documentation**
 
 ---
 
-### Conclusion
+# Coding Standards
 
-This project demonstrates a **complete recommendation system lifecycle**, from raw data to a deployed application. It integrates **data preprocessing, machine learning, and UI development**, making it a strong portfolio-ready project for **data analytics and recommendation systems**.
+The project follows **Python PEP 8 Coding Standards** for clean and maintainable code.
+
+Reference:
+https://www.python.org/dev/peps/pep-0008/
+
+---
+
+# GitHub Requirements
+
+* Repository must be **public**
+* Include **README documentation**
+* Maintain **clean and modular code**
+* Include project workflow and execution steps
+* Follow proper version control practices
+
+---
+
+# Evaluation Metrics
+
+### Maintainability
+
+The codebase is structured and modular, allowing easy maintenance and scalability.
+
+### Portability
+
+The project runs consistently across different operating systems.
+
+### Documentation
+
+Clear documentation ensures ease of understanding and future improvements.
+
+---
+
+# Future Improvements
+
+* Add **movie genre filtering**
+* Improve recommendation accuracy using **advanced ML models**
+* Deploy the application on **Streamlit Cloud**
+* Integrate **real-time movie APIs**
+* Add **user-based recommendation systems**
+
+---
+
+# Author
+
+Jayanth Jeffrey
+
+---
+
+# License
+
+This project is for educational and academic purposes.
